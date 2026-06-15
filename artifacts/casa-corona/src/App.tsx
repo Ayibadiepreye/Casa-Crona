@@ -7,6 +7,7 @@ import { PublicLayout } from "@/components/layout/PublicLayout";
 import { AuthLayout } from "@/components/layout/AuthLayout";
 import { CustomerLayout } from "@/components/layout/CustomerLayout";
 import { VendorLayout } from "@/components/layout/VendorLayout";
+import { AdminLayout } from "@/components/layout/AdminLayout";
 
 // Public Pages
 import Home from "@/pages/Home";
@@ -35,8 +36,13 @@ import History from "@/pages/customer/History";
 import Notifications from "@/pages/customer/Notifications";
 import CustomerSettings from "@/pages/customer/CustomerSettings";
 
-// Admin Dashboard
-import AdminDashboard from "@/pages/admin/AdminDashboard";
+// Admin Pages
+import AdminOverview from "@/pages/admin/AdminOverview";
+import AdminVendors from "@/pages/admin/AdminVendors";
+import AdminCustomers from "@/pages/admin/AdminCustomers";
+import AdminBookings from "@/pages/admin/AdminBookings";
+import AdminAnalytics from "@/pages/admin/AdminAnalytics";
+import AdminSettings from "@/pages/admin/AdminSettings";
 
 // Vendor Dashboard
 import VendorDashboard from "@/pages/vendor/VendorDashboard";
@@ -70,7 +76,22 @@ function Router() {
 
       {/* Admin Dashboard */}
       <Route path="/admin">
-        <AdminDashboard />
+        <AdminLayout><AdminOverview /></AdminLayout>
+      </Route>
+      <Route path="/admin/vendors">
+        <AdminLayout><AdminVendors /></AdminLayout>
+      </Route>
+      <Route path="/admin/customers">
+        <AdminLayout><AdminCustomers /></AdminLayout>
+      </Route>
+      <Route path="/admin/bookings">
+        <AdminLayout><AdminBookings /></AdminLayout>
+      </Route>
+      <Route path="/admin/analytics">
+        <AdminLayout><AdminAnalytics /></AdminLayout>
+      </Route>
+      <Route path="/admin/settings">
+        <AdminLayout><AdminSettings /></AdminLayout>
       </Route>
 
       {/* Customer Dashboard */}

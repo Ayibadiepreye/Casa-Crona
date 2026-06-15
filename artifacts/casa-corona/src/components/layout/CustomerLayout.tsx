@@ -36,7 +36,7 @@ export function CustomerLayout({ children }: { children: React.ReactNode }) {
     <aside className="flex flex-col h-full bg-card border-r w-64 shrink-0">
       <div className="p-6 border-b">
         <Link href="/" className="flex items-center gap-2.5 mb-6">
-          <img src="/logo.jpg" alt="Casa Corona" className="h-8 w-8 object-contain rounded-sm" />
+          <img src="/logo.png" alt="Casa Corona" className="h-10 w-10 object-contain" />
           <span className="font-serif font-bold text-lg tracking-tight">Casa Corona</span>
         </Link>
         <div className="flex items-center gap-3">

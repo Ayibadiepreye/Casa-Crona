@@ -21,7 +21,7 @@ export function AuthLayout({ children }: { children: ReactNode }) {
         <div className="w-full max-w-md">
           <div className="flex justify-center mb-8">
             <Link href="/" className="flex items-center gap-2.5">
-              <img src="/logo.jpg" alt="Casa Corona" className="h-10 w-10 object-contain rounded-sm" />
+              <img src="/logo.png" alt="Casa Corona" className="h-12 w-12 object-contain" />
               <span className="font-serif font-bold text-2xl tracking-tight text-foreground">Casa Corona</span>
             </Link>
           </div>
