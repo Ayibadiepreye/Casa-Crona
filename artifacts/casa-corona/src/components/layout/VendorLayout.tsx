@@ -4,7 +4,7 @@ import { ThemeToggle } from "./ThemeToggle";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import {
   LayoutDashboard, UserCircle, Scissors, Package, Image, Star,
-  MessageSquare, BarChart3, CreditCard, Receipt, Settings, LogOut, Menu, X, ChevronRight, Zap
+  MessageSquare, BarChart3, CreditCard, Receipt, Settings, LogOut, Menu, X, ChevronRight, Zap, Store
 } from "lucide-react";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -40,10 +40,8 @@ export function VendorLayout({ children }: { children: React.ReactNode }) {
   const Sidebar = () => (
     <aside className="flex flex-col h-full bg-card border-r w-64 shrink-0">
       <div className="p-6 border-b">
-        <Link href="/" className="flex items-center gap-2 mb-6">
-          <div className="w-7 h-7 bg-primary rounded-sm flex items-center justify-center">
-            <span className="text-primary-foreground font-serif font-bold text-lg leading-none">C</span>
-          </div>
+        <Link href="/" className="flex items-center gap-2.5 mb-6">
+          <img src="/logo.jpg" alt="Casa Corona" className="h-8 w-8 object-contain rounded-sm" />
           <span className="font-serif font-bold text-lg tracking-tight">Casa Corona</span>
         </Link>
         <div className="flex items-center gap-3">
@@ -83,6 +81,13 @@ export function VendorLayout({ children }: { children: React.ReactNode }) {
       </nav>
 
       <div className="p-4 border-t space-y-1">
+        <Link
+          href="/browse"
+          className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-foreground/70 hover:bg-muted hover:text-foreground transition-all"
+        >
+          <Store size={17} />
+          Browse Marketplace
+        </Link>
         <div className="flex items-center justify-between px-3 py-2">
           <span className="text-sm text-muted-foreground">Theme</span>
           <ThemeToggle />

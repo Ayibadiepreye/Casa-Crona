@@ -34,10 +34,11 @@ export default function Login() {
     }
   };
 
-  const loginAs = async (role: "customer" | "vendor") => {
-    const email = role === "vendor" ? "vendor@demo.com" : "customer@demo.com";
-    await signIn(email, "password");
-    setLocation(role === "vendor" ? "/vendor/dashboard" : "/account");
+  const loginAs = async (type: "customer" | "vendor" | "admin") => {
+    const emails = { customer: "customer@demo.com", vendor: "vendor@demo.com", admin: "admin@demo.com" };
+    const destinations = { customer: "/account", vendor: "/vendor/dashboard", admin: "/admin" };
+    await signIn(emails[type], "password");
+    setLocation(destinations[type]);
   };
 
   return (
@@ -52,13 +53,19 @@ export default function Login() {
             onClick={() => loginAs("customer")}
             className="px-3 py-1.5 rounded-lg bg-background border hover:border-primary hover:text-primary transition-all text-xs font-medium"
           >
-            Customer account
+            Customer
           </button>
           <button
             onClick={() => loginAs("vendor")}
             className="px-3 py-1.5 rounded-lg bg-background border hover:border-primary hover:text-primary transition-all text-xs font-medium"
           >
-            Vendor account
+            Vendor
+          </button>
+          <button
+            onClick={() => loginAs("admin")}
+            className="px-3 py-1.5 rounded-lg bg-background border hover:border-destructive/60 hover:text-destructive transition-all text-xs font-medium"
+          >
+            Admin
           </button>
         </div>
       </div>

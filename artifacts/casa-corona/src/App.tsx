@@ -35,6 +35,9 @@ import History from "@/pages/customer/History";
 import Notifications from "@/pages/customer/Notifications";
 import CustomerSettings from "@/pages/customer/CustomerSettings";
 
+// Admin Dashboard
+import AdminDashboard from "@/pages/admin/AdminDashboard";
+
 // Vendor Dashboard
 import VendorDashboard from "@/pages/vendor/VendorDashboard";
 import VendorProfile from "@/pages/vendor/VendorProfile";
@@ -63,6 +66,11 @@ function Router() {
       </Route>
       <Route path="/forgot-password">
         <AuthLayout><ForgotPassword /></AuthLayout>
+      </Route>
+
+      {/* Admin Dashboard */}
+      <Route path="/admin">
+        <AdminDashboard />
       </Route>
 
       {/* Customer Dashboard */}

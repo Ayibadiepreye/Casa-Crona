@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from "react";
 
-export type UserRole = "customer" | "vendor";
+export type UserRole = "customer" | "vendor" | "admin";
 
 export interface AuthUser {
   name: string;
@@ -21,6 +21,7 @@ const AuthContext = createContext<AuthContextType | null>(null);
 const MOCK_ACCOUNTS: Record<string, AuthUser> = {
   "customer@demo.com": { name: "Amara Okafor", email: "customer@demo.com", role: "customer" },
   "vendor@demo.com": { name: "Lumière Studio", email: "vendor@demo.com", role: "vendor" },
+  "admin@demo.com": { name: "Admin", email: "admin@demo.com", role: "admin" },
 };
 
 export function AuthProvider({ children }: { children: ReactNode }) {

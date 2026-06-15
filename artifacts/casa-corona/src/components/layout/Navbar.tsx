@@ -1,7 +1,7 @@
 import { Link, useLocation } from "wouter";
 import { ThemeToggle } from "./ThemeToggle";
 import { Button } from "@/components/ui/button";
-import { Menu, X, ChevronDown, LayoutDashboard, LogOut } from "lucide-react";
+import { Menu, X, ChevronDown, LayoutDashboard, LogOut, Store } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAuth } from "@/context/AuthContext";
@@ -43,17 +43,15 @@ export function Navbar() {
     setLocation("/");
   };
 
-  const dashboardHref = user?.role === "vendor" ? "/vendor/dashboard" : "/account";
+  const dashboardHref = user?.role === "vendor" ? "/vendor/dashboard" : user?.role === "admin" ? "/admin" : "/account";
 
   return (
-    <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${scrolled ? "bg-background/80 backdrop-blur-md border-b shadow-sm" : "bg-transparent"}`}>
+    <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${scrolled ? "bg-background/90 backdrop-blur-md border-b shadow-sm" : "bg-background/60 backdrop-blur-sm"}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
           <div className="flex items-center gap-8">
-            <Link href="/" className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-primary rounded-sm flex items-center justify-center">
-                <span className="text-primary-foreground font-serif font-bold text-xl leading-none">C</span>
-              </div>
+            <Link href="/" className="flex items-center gap-2.5">
+              <img src="/logo.jpg" alt="Casa Corona" className="h-9 w-9 object-contain rounded-sm" />
               <span className="font-serif font-bold text-xl tracking-tight text-foreground">Casa Corona</span>
             </Link>
 
@@ -89,7 +87,7 @@ export function Navbar() {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 8, scale: 0.97 }}
                       transition={{ duration: 0.15 }}
-                      className="absolute right-0 top-full mt-2 w-52 bg-card border rounded-2xl shadow-xl overflow-hidden"
+                      className="absolute right-0 top-full mt-2 w-56 bg-card border rounded-2xl shadow-xl overflow-hidden z-[60]"
                     >
                       <div className="px-4 py-3 border-b">
                         <p className="font-semibold text-sm">{user.name}</p>
@@ -107,6 +105,16 @@ export function Navbar() {
                           <LayoutDashboard size={15} className="text-muted-foreground" />
                           Dashboard
                         </Link>
+                        {user.role === "vendor" && (
+                          <Link
+                            href="/browse"
+                            className="flex items-center gap-3 px-3 py-2 rounded-xl text-sm hover:bg-muted transition-colors"
+                            onClick={() => setDropdownOpen(false)}
+                          >
+                            <Store size={15} className="text-muted-foreground" />
+                            Browse Marketplace
+                          </Link>
+                        )}
                         <button
                           onClick={handleSignOut}
                           className="flex items-center gap-3 px-3 py-2 rounded-xl text-sm hover:bg-destructive/10 hover:text-destructive transition-colors w-full text-left"
@@ -163,18 +171,18 @@ export function Navbar() {
                 </div>
               )}
               <div className="flex flex-col space-y-1">
-                <Link href="/browse" className="block px-3 py-2 text-base font-medium rounded-xl hover:bg-muted">Browse</Link>
-                <Link href="/about" className="block px-3 py-2 text-base font-medium rounded-xl hover:bg-muted">About</Link>
-                <Link href="/contact" className="block px-3 py-2 text-base font-medium rounded-xl hover:bg-muted">Contact</Link>
+                <Link href="/browse" onClick={() => setIsOpen(false)} className="block px-3 py-2 text-base font-medium rounded-xl hover:bg-muted">Browse</Link>
+                <Link href="/about" onClick={() => setIsOpen(false)} className="block px-3 py-2 text-base font-medium rounded-xl hover:bg-muted">About</Link>
+                <Link href="/contact" onClick={() => setIsOpen(false)} className="block px-3 py-2 text-base font-medium rounded-xl hover:bg-muted">Contact</Link>
                 {user ? (
                   <>
-                    <Link href={dashboardHref} className="block px-3 py-2 text-base font-medium rounded-xl hover:bg-muted">Dashboard</Link>
+                    <Link href={dashboardHref} onClick={() => setIsOpen(false)} className="block px-3 py-2 text-base font-medium rounded-xl hover:bg-muted">Dashboard</Link>
                     <button onClick={handleSignOut} className="block text-left px-3 py-2 text-base font-medium rounded-xl hover:bg-destructive/10 hover:text-destructive w-full">
                       Sign Out
                     </button>
                   </>
                 ) : (
-                  <Link href="/login" className="block px-3 py-2 text-base font-medium rounded-xl hover:bg-muted">Log in</Link>
+                  <Link href="/login" onClick={() => setIsOpen(false)} className="block px-3 py-2 text-base font-medium rounded-xl hover:bg-muted">Log in</Link>
                 )}
               </div>
               {!user && (

@@ -349,3 +349,12 @@
     inset: -1px;
   }
 }
+
+/* Hide native scrollbars (cross-browser) */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
