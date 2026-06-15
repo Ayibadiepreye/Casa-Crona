@@ -1,0 +1,475 @@
+No, but only if set up correctly from day one. Next.js App Router uses route groups — this is what separates your layouts cleanly:
+/app
+  layout.tsx              ← Root: ThemeProvider, Cookie Banner, Toast, MockProvider
+  (public)/               ← Navbar + Footer layout
+    page.tsx              ← Home/Landing
+    browse/
+    vendor/[slug]/
+    category/[slug]/
+    search/
+    about/
+    contact/
+    faq/
+    terms/
+    privacy/
+  (auth)/                 ← Standalone layout, no nav/footer
+    login/
+    signup/
+    verify-email/
+    forgot-password/
+    reset-password/
+  (customer)/             ← Dashboard layout with sidebar
+    account/
+    saved/
+    reviews/
+    following/
+    history/
+    notifications/
+    settings/
+  (vendor)/               ← Dashboard layout with different sidebar
+    onboarding/
+    dashboard/
+    profile/
+    services/
+    products/
+    portfolio/
+    reviews/
+    messages/
+    analytics/
+    subscription/
+    payments/
+    leads/
+    commissions/
+    featured/
+    settings/
+  (admin)/                ← Admin layout with admin sidebar
+    dashboard/
+    approvals/
+    businesses/
+    users/
+    featured/
+    categories/
+    payments/
+    commissions/
+    reports/
+    announcements/
+    settings/
+    email-templates/
+    faq/
+    admins/
+    audit-logs/
+    analytics/
+Tell Replit this structure upfront. If they don't do route groups it becomes a mess fast.
+
+LIGHT / DARK THEME — HOW IT WORKS
+The root layout.tsx wraps everything in a ThemeProvider. Theme is stored in localStorage and applied as data-theme="dark" on the <html> tag. Every page inherits it automatically. The toggle in the navbar switches the attribute.
+What changes between light and dark:
+
+Backgrounds flip: white → near-black, light gray → dark gray
+Text flips: dark text → white text
+Cards, sidebars, modals all use CSS variables — nothing is hardcoded
+Green and Gold stay the same in both themes (they're brand colors, not semantic)
+Borders go from light gray to dark gray
+Shadows stay subtle in both
+
+Tell Replit: use CSS variables throughout, zero hardcoded hex values in components.
+
+THINGS MISSING FROM THE DOCS YOU NEED
+
+loading.tsx per route group — Next.js App Router shows skeleton screens automatically if this file exists. Needs one per group.
+error.tsx per route group — catches crashes gracefully. Needs one per group.
+not-found.tsx — custom 404 page. One globally.
+Mobile navbar — hamburger menu with slide-out drawer. The doc never specifies this layout.
+WhatsApp deep link — Nigerian market standard. Vendor profiles should have a WhatsApp button that opens a pre-filled message. The doc missed this.
+Image lightbox — portfolio section on vendor profile needs a click-to-expand fullscreen gallery. Not mentioned.
+Breadcrumbs — Browse → Category → Vendor. Important for SEO and UX. Not in the doc.
+Back-to-top button — long pages like vendor profiles need it.
+Share button on vendor profiles — copy link, WhatsApp share, Twitter. Standard for marketplaces.
+Confirmation modals — delete account, end chat, remove a service. None of these are specified.
+Onboarding tour — mentioned in week 6 but zero detail on what it covers.
+PWA install prompt — needs a custom "Add to Home Screen" UI component, not just browser default.
+sitemap.xml and robots.txt — SEO essentials. Missing from the doc.
+Nigerian phone number format — forms with phone fields need +234 prefix handling.
+About Us page copy — doc has zero content for this page.
+
+
+FULL FRONTEND PAGE LAYOUTS
+
+PUBLIC PAGES
+HOME — already locked in above.
+
+BROWSE PAGE
+
+Top: sticky filter bar — Category pills, State dropdown, Sort (Newest, Top Rated, Featured First), View toggle (Grid/List)
+Left sidebar on desktop: filter panel — Categories checkboxes, State + City, Rating filter (3★+, 4★+), Verified only toggle, Featured only toggle
+Main area: card grid (3 cols desktop, 2 tablet, 1 mobile)
+Each card: cover image, logo badge, business name, category, city, star rating, review count, Featured gold badge or Verified green badge
+Bottom: pagination or infinite scroll
+Empty state: illustration + "No businesses found. Try adjusting your filters."
+
+Dark theme: filter sidebar background goes dark. Cards get dark surface with subtle border.
+
+VENDOR PROFILE PAGE
+
+Full-width cover image (hero banner)
+Profile section below: logo (circle, overlapping cover), Business name, Featured badge, Verified badge, Category tag, City/State, Star rating + review count
+Action row: Follow button, Message button, WhatsApp button, Share button, Visit Website
+Sticky tab nav below: About | Services | Products | Portfolio | Reviews | Location
+About tab: bio text, hours of operation, contact info
+Services tab: service cards with name, description, duration, price in ₦
+Products tab: product cards with image, name, price
+Portfolio tab: masonry/grid image gallery with lightbox on click
+Reviews tab: rating breakdown bar chart, individual review cards (name, rating, date, text, vendor reply)
+Location tab: Leaflet map with pin, full address text
+Sidebar on desktop (sticky): quick contact card, opening hours summary, share links
+
+Dark theme: cover stays, all tab content surfaces go dark.
+
+SERVICE/ITEM DETAIL PAGE
+
+Breadcrumb: Home > Category > Business Name > Service Name
+Service image (if any)
+Name, price, duration
+Description
+"Contact for this service" CTA → opens chat or WhatsApp
+Below: other services from same vendor (horizontal scroll cards)
+Reviews that mention this service (filtered)
+
+
+CATEGORY/NICHE PAGE
+
+Hero: category name, emoji icon, short description
+Subtext: "X businesses in this category"
+Below: same grid as Browse page, pre-filtered to this category
+Filter bar still available for further refinement
+
+
+SEARCH RESULTS PAGE
+
+URL: /search?q=barber+lagos
+Top: "X results for 'barber lagos'"
+Same card grid as Browse
+Filter bar available
+If zero results: suggest related categories
+
+
+ALL CATEGORIES PAGE
+
+Grid of 10 category cards, each: emoji, name, count of businesses
+Clicking goes to that Category page
+
+
+ABOUT PAGE
+
+Hero: "About Casa Corona" + short mission statement
+Section: What we are (platform description)
+Section: Why we exist (problem + solution)
+Section: Stats row (X businesses, X cities, X customers)
+Section: Team (placeholder cards if client doesn't provide bios)
+CTA: List your business
+
+[Client needs to provide actual company story and team info — flag this to them]
+
+CONTACT PAGE
+
+Left: contact form (Name, Email, Subject, Message + submit)
+Right: contact info block (email, phone, address, social links)
+Below: Leaflet map pinned to office location (if applicable)
+
+
+FAQ PAGE
+
+Search bar at top
+Accordion grouped by category: General, Vendors, Customers, Payments, Technical
+Each question expands inline
+
+
+TERMS PAGE — renders the ToS doc above as a styled page with anchor links in a sidebar TOC
+PRIVACY PAGE — same treatment for the Privacy Policy
+
+AUTH PAGES
+(No navbar/footer — standalone layout, centered card)
+LOGIN
+
+Logo top center
+Email + Password fields
+"Forgot Password?" link
+Login button
+Google OAuth button
+Cloudflare Turnstile CAPTCHA
+Link to Signup
+
+SIGNUP
+
+Logo top center
+Full Name, Email, Password, Confirm Password
+Role selector: "I'm a Customer" / "I want to list my business" (two cards, pick one)
+Cloudflare Turnstile
+Google OAuth button
+ToS checkbox ("I agree to Terms and Privacy Policy")
+Create Account button
+
+EMAIL VERIFICATION
+
+Envelope icon + "Check your inbox"
+6-digit OTP input boxes
+Resend code link (with 60s cooldown timer)
+
+FORGOT PASSWORD
+
+Email field
+Submit → shows "If that email exists, you'll get a reset link"
+
+RESET PASSWORD
+
+New Password + Confirm fields
+Submit button (token from URL)
+
+
+CUSTOMER DASHBOARD
+(Sidebar layout — left sidebar, main content right)
+Sidebar links: Profile | Saved | Reviews | Following | History | Notifications | Settings
+ACCOUNT/PROFILE
+
+Profile photo (upload)
+Name, Email (readonly if Google login), Phone, City/State
+Change password section
+Save button
+
+SAVED ITEMS
+
+Grid of saved vendor cards (same card as browse)
+Unsave (heart toggle) on each card
+Empty state: "You haven't saved any businesses yet"
+
+REVIEWS
+
+List of reviews you've written: vendor name, date, rating, your review text, Edit/Delete actions
+
+FOLLOWING
+
+Grid of vendors you follow
+Unfollow button on each
+
+HISTORY
+
+List of chat sessions you've had (vendor name, date, "View Chat")
+Cannot see old messages if deleted, shows "Chat expired"
+
+NOTIFICATIONS
+
+List: icon + title + timestamp + unread dot
+Mark all as read
+Types: new message, review reply, vendor announcement, platform update
+
+SETTINGS (CUSTOMER)
+
+Notification preferences: email toggles, push notification toggles
+Privacy: Request data export button, Delete account button
+Language (if i18n enabled)
+
+
+VENDOR DASHBOARD
+(Different sidebar, only accessible after approved listing)
+ONBOARDING WIZARD (5 steps — shown only before approval)
+
+Step 1: Business Basics — name, category, description
+Step 2: Location — state, city, full address, map pin drag
+Step 3: Contact — phone, WhatsApp, website, social links
+Step 4: Portfolio — drag-and-drop image uploader (up to plan limit)
+Step 5: Payment — subscription plan selection + Paystack payment
+Progress bar at top, Back/Next buttons, cannot skip step 5
+
+VENDOR DASHBOARD
+
+Stats row: Profile views (this month), Messages received, Reviews count, Followers count
+Subscription status card: plan name, days remaining, Renew button (gold CTA if <7 days), bulk renew option
+Quick actions: Add Service, Add Product, Upload Portfolio
+Recent messages preview (3 latest)
+Recent reviews (3 latest)
+Analytics mini chart: views over 30 days
+
+PROFILE EDITOR
+
+Same fields as onboarding step 1-3
+Cover image upload
+Logo upload
+Bio/description (rich text)
+Opening hours (per day toggles)
+
+SERVICES MANAGEMENT
+
+List of services with name, price, duration, Edit/Delete
+Add New Service button → inline form: name, description, price, duration, image
+
+PRODUCTS MANAGEMENT
+
+Same pattern as services with image, name, price, Edit/Delete
+
+PORTFOLIO MANAGER
+
+Drag-and-drop image grid
+Upload new images
+Delete existing
+Plan limit indicator: "12/20 photos used"
+
+REVIEWS MANAGEMENT
+
+List of reviews: customer name, rating, date, review text
+Reply input under each (if no reply yet) or Edit Reply (if already replied)
+Flag inappropriate review button
+
+MESSAGES (CHAT)
+
+Left panel: conversation list — customer name, last message preview, timestamp, unread count
+Right panel: chat window (same wireframe as in the master doc)
+End Chat button archives the conversation
+
+ANALYTICS
+
+Line chart: profile views over time (7d / 30d / 90d toggle)
+Bar chart: messages received per week
+Top services by inquiries
+Follower growth over time
+
+SUBSCRIPTION
+
+Current plan card
+Days remaining + expiry date
+Renew for 1/3/6/12 months (bulk pricing table)
+Payment history shortcut
+Plan comparison table if they want to upgrade
+
+PAYMENTS HISTORY
+
+Table: Date, Type (Subscription/Featured/Registration), Amount, Status, Reference
+
+LEADS
+
+Table of customers who messaged you: name, date, last message preview, status (New/Contacted/Converted)
+
+COMMISSIONS
+
+Table: date, transaction, amount, commission rate, commission paid
+Total commissions owed / paid summary
+
+FEATURED SUBSCRIPTION
+
+Current featured status (active/inactive)
+Pricing card for featured listing
+Activate/Cancel featured
+
+VENDOR SETTINGS
+
+Notification preferences
+WhatsApp notifications toggle
+Account: change email, change password
+Danger zone: deactivate listing, delete account
+
+
+ADMIN DASHBOARD
+(Admin sidebar — fixed left, full-height)
+ADMIN SIDEBAR links: Dashboard | Approvals | Businesses | Users | Featured | Categories | Payments | Commissions | Reports | Announcements | Settings | Email Templates | FAQ | Admins | Audit Logs | Analytics
+ADMIN DASHBOARD
+
+Stats row: Total Users, Total Vendors, Pending Approvals, Monthly Revenue (₦)
+Pending approvals quick list (top 5, with Approve/Reject buttons)
+Recent activity feed
+Revenue chart (recharts line chart, monthly)
+
+APPROVAL QUEUE
+
+Table: Business Name, Category, City, Submitted Date, Actions (View | Approve | Reject)
+Clicking View opens a side drawer with full business details + portfolio preview
+Reject requires a reason (dropdown + optional note) that gets emailed to vendor
+
+BUSINESS MANAGEMENT
+
+Searchable/filterable table: Name, Category, State, Status (Active/Unlisted/Suspended), Subscription expiry
+Actions: View | Edit | Suspend | Delete
+
+USER MANAGEMENT
+
+Table: Name, Email, Role (Customer/Vendor/Admin), Joined date, Status
+Actions: View | Suspend | Delete | Promote to Admin (super admin only)
+
+FEATURED LISTINGS
+
+Table of vendors currently featured, expiry dates
+Add Featured listing (select vendor, set duration)
+Remove feature button
+
+CATEGORIES MANAGEMENT
+
+List of 10 categories with name, emoji, business count
+Edit name/emoji, Add new category, Disable category
+
+PAYMENTS OVERVIEW
+
+Table: Date, Vendor, Type, Amount, Paystack reference, Status
+Filter by date range, type, status
+Export to CSV
+
+COMMISSIONS REPORT
+
+Table of commission-generating transactions
+Total commissions earned, period selector
+
+REPORTS / MODERATION
+
+List of flagged reviews with: reviewer, vendor, review text, flag reason, Actions (Keep / Remove)
+List of flagged chat reports (if any)
+
+ANNOUNCEMENTS
+
+Create announcement: title, body, target (All Users / Vendors Only / Customers Only), schedule or send now
+List of past announcements
+
+PLATFORM SETTINGS
+
+Registration fee amount (editable)
+Monthly subscription fee (editable)
+Commission rate % (editable)
+Featured listing fee (editable)
+Warning days before auto-unlist (editable)
+Maintenance mode toggle
+New registrations open/closed toggle
+
+EMAIL TEMPLATES
+
+List of system emails: Welcome, Verify Email, Subscription Warning, Subscription Expired, Approval, Rejection, Password Reset
+Click to edit: subject + HTML body with variable placeholders like {{vendor_name}}
+
+FAQ MANAGEMENT
+
+CRUD for FAQ questions: question, answer, category, order
+Drag to reorder
+
+ADMIN MANAGEMENT (Super Admin only)
+
+List of admin accounts: name, email, role (Admin / Super Admin), last login
+Add Admin, Promote, Demote, Remove
+
+AUDIT LOGS (Super Admin only)
+
+Table: Timestamp, Admin, Action, Target, IP Address
+Filter by admin, action type, date range
+
+ADMIN ANALYTICS
+
+Full analytics dashboard: user growth, vendor growth, revenue trends, category distribution, top cities by vendor count, review volume
+
+
+SUMMARY OF WHAT'S NEEDED FROM THE CLIENT BEFORE LAUNCH
+
+Legal entity name and registered address (for ToS and Privacy)
+DPO email address
+Company logo (vector, SVG preferred)
+About Us copy and team info
+Commission rate percentage
+Registration fee amount in ₦
+Monthly subscription fee in ₦
+Featured listing fee in ₦
+Auto-unlist grace period in days
+
+Everything else is in the docs or locked in above. We can go to Replit now page by page once you're ready.
