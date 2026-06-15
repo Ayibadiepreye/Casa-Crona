@@ -8,6 +8,8 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Chrome } from "lucide-react";
+import { useAuth } from "@/context/AuthContext";
+import { useState } from "react";
 
 const formSchema = z.object({
   role: z.enum(["customer", "vendor"]),
@@ -18,14 +20,20 @@ const formSchema = z.object({
 });
 
 export default function Signup() {
+  const { signUp } = useAuth();
   const [, setLocation] = useLocation();
+  const [loading, setLoading] = useState(false);
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: { role: "customer", name: "", email: "", password: "", terms: false },
   });
 
-  const onSubmit = (values: z.infer<typeof formSchema>) => {
-    setLocation("/verify-email");
+  const onSubmit = async (values: z.infer<typeof formSchema>) => {
+    setLoading(true);
+    await signUp(values.name, values.email, values.password, values.role);
+    setLoading(false);
+    setLocation(values.role === "vendor" ? "/vendor/dashboard" : "/account");
   };
 
   return (
@@ -93,7 +101,7 @@ export default function Signup() {
               </FormItem>
             )}
           />
-          
+
           <FormField
             control={form.control}
             name="password"
@@ -114,10 +122,7 @@ export default function Signup() {
             render={({ field }) => (
               <FormItem className="flex flex-row items-start space-x-3 space-y-0 py-2">
                 <FormControl>
-                  <Checkbox
-                    checked={field.value}
-                    onCheckedChange={field.onChange}
-                  />
+                  <Checkbox checked={field.value} onCheckedChange={field.onChange} />
                 </FormControl>
                 <div className="space-y-1 leading-none">
                   <FormLabel className="text-sm font-normal text-muted-foreground">
@@ -127,9 +132,9 @@ export default function Signup() {
               </FormItem>
             )}
           />
-          
-          <Button type="submit" className="w-full rounded-full h-12 text-base mt-4">
-            Create Account
+
+          <Button type="submit" className="w-full rounded-full h-12 text-base mt-4" disabled={loading}>
+            {loading ? "Creating account..." : "Create Account"}
           </Button>
 
           <div className="relative py-4">

@@ -2,10 +2,13 @@ import { Switch, Route, Router as WouterRouter } from "wouter";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/components/theme-provider";
+import { AuthProvider } from "@/context/AuthContext";
 import { PublicLayout } from "@/components/layout/PublicLayout";
 import { AuthLayout } from "@/components/layout/AuthLayout";
+import { CustomerLayout } from "@/components/layout/CustomerLayout";
+import { VendorLayout } from "@/components/layout/VendorLayout";
 
-// Pages
+// Public Pages
 import Home from "@/pages/Home";
 import Browse from "@/pages/Browse";
 import Vendor from "@/pages/Vendor";
@@ -15,6 +18,7 @@ import Contact from "@/pages/Contact";
 import FAQ from "@/pages/FAQ";
 import Terms from "@/pages/Terms";
 import Privacy from "@/pages/Privacy";
+import NotFound from "@/pages/not-found";
 
 // Auth Pages
 import Login from "@/pages/auth/Login";
@@ -22,7 +26,27 @@ import Signup from "@/pages/auth/Signup";
 import VerifyEmail from "@/pages/auth/VerifyEmail";
 import ForgotPassword from "@/pages/auth/ForgotPassword";
 
-import NotFound from "@/pages/not-found";
+// Customer Dashboard
+import Account from "@/pages/customer/Account";
+import Saved from "@/pages/customer/Saved";
+import MyReviews from "@/pages/customer/MyReviews";
+import Following from "@/pages/customer/Following";
+import History from "@/pages/customer/History";
+import Notifications from "@/pages/customer/Notifications";
+import CustomerSettings from "@/pages/customer/CustomerSettings";
+
+// Vendor Dashboard
+import VendorDashboard from "@/pages/vendor/VendorDashboard";
+import VendorProfile from "@/pages/vendor/VendorProfile";
+import VendorServices from "@/pages/vendor/VendorServices";
+import VendorProducts from "@/pages/vendor/VendorProducts";
+import VendorPortfolio from "@/pages/vendor/VendorPortfolio";
+import VendorReviews from "@/pages/vendor/VendorReviews";
+import VendorMessages from "@/pages/vendor/VendorMessages";
+import VendorAnalytics from "@/pages/vendor/VendorAnalytics";
+import VendorSubscription from "@/pages/vendor/VendorSubscription";
+import VendorPayments from "@/pages/vendor/VendorPayments";
+import VendorSettings from "@/pages/vendor/VendorSettings";
 
 function Router() {
   return (
@@ -39,6 +63,64 @@ function Router() {
       </Route>
       <Route path="/forgot-password">
         <AuthLayout><ForgotPassword /></AuthLayout>
+      </Route>
+
+      {/* Customer Dashboard */}
+      <Route path="/account">
+        <CustomerLayout><Account /></CustomerLayout>
+      </Route>
+      <Route path="/saved">
+        <CustomerLayout><Saved /></CustomerLayout>
+      </Route>
+      <Route path="/my-reviews">
+        <CustomerLayout><MyReviews /></CustomerLayout>
+      </Route>
+      <Route path="/following">
+        <CustomerLayout><Following /></CustomerLayout>
+      </Route>
+      <Route path="/history">
+        <CustomerLayout><History /></CustomerLayout>
+      </Route>
+      <Route path="/notifications">
+        <CustomerLayout><Notifications /></CustomerLayout>
+      </Route>
+      <Route path="/account/settings">
+        <CustomerLayout><CustomerSettings /></CustomerLayout>
+      </Route>
+
+      {/* Vendor Dashboard */}
+      <Route path="/vendor/dashboard">
+        <VendorLayout><VendorDashboard /></VendorLayout>
+      </Route>
+      <Route path="/vendor/profile">
+        <VendorLayout><VendorProfile /></VendorLayout>
+      </Route>
+      <Route path="/vendor/services">
+        <VendorLayout><VendorServices /></VendorLayout>
+      </Route>
+      <Route path="/vendor/products">
+        <VendorLayout><VendorProducts /></VendorLayout>
+      </Route>
+      <Route path="/vendor/portfolio">
+        <VendorLayout><VendorPortfolio /></VendorLayout>
+      </Route>
+      <Route path="/vendor/reviews">
+        <VendorLayout><VendorReviews /></VendorLayout>
+      </Route>
+      <Route path="/vendor/messages">
+        <VendorLayout><VendorMessages /></VendorLayout>
+      </Route>
+      <Route path="/vendor/analytics">
+        <VendorLayout><VendorAnalytics /></VendorLayout>
+      </Route>
+      <Route path="/vendor/subscription">
+        <VendorLayout><VendorSubscription /></VendorLayout>
+      </Route>
+      <Route path="/vendor/payments">
+        <VendorLayout><VendorPayments /></VendorLayout>
+      </Route>
+      <Route path="/vendor/settings">
+        <VendorLayout><VendorSettings /></VendorLayout>
       </Route>
 
       {/* Public Routes */}
@@ -80,12 +162,14 @@ function Router() {
 function App() {
   return (
     <ThemeProvider defaultTheme="system" storageKey="casa-corona-theme">
-      <TooltipProvider>
-        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-          <Router />
-        </WouterRouter>
-        <Toaster />
-      </TooltipProvider>
+      <AuthProvider>
+        <TooltipProvider>
+          <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+            <Router />
+          </WouterRouter>
+          <Toaster />
+        </TooltipProvider>
+      </AuthProvider>
     </ThemeProvider>
   );
 }

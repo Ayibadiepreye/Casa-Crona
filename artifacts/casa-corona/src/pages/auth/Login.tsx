@@ -1,12 +1,13 @@
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Chrome } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
+import { useAuth } from "@/context/AuthContext";
+import { useState } from "react";
 
 const formSchema = z.object({
   email: z.string().email("Valid email is required"),
@@ -14,23 +15,53 @@ const formSchema = z.object({
 });
 
 export default function Login() {
-  const { toast } = useToast();
+  const { signIn, user } = useAuth();
+  const [, setLocation] = useLocation();
+  const [loading, setLoading] = useState(false);
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: { email: "", password: "" },
   });
 
-  const onSubmit = (values: z.infer<typeof formSchema>) => {
-    toast({
-      title: "Login Attempted",
-      description: "This is a mock application. No actual login occurred.",
-    });
+  const onSubmit = async (values: z.infer<typeof formSchema>) => {
+    setLoading(true);
+    const result = await signIn(values.email, values.password);
+    setLoading(false);
+    if (result.success) {
+      const isVendor = values.email.toLowerCase().includes("vendor") || values.email.toLowerCase() === "vendor@demo.com";
+      setLocation(isVendor ? "/vendor/dashboard" : "/account");
+    }
+  };
+
+  const loginAs = async (role: "customer" | "vendor") => {
+    const email = role === "vendor" ? "vendor@demo.com" : "customer@demo.com";
+    await signIn(email, "password");
+    setLocation(role === "vendor" ? "/vendor/dashboard" : "/account");
   };
 
   return (
     <div className="bg-card border rounded-2xl p-6 sm:p-10 shadow-sm">
       <h1 className="text-2xl font-serif font-bold mb-2 text-center">Welcome Back</h1>
-      <p className="text-muted-foreground text-center mb-8">Sign in to your Casa Corona account.</p>
+      <p className="text-muted-foreground text-center mb-6">Sign in to your Casa Corona account.</p>
+
+      <div className="bg-muted/60 border rounded-xl p-4 mb-6 text-sm">
+        <p className="font-semibold mb-2 text-foreground">Demo accounts — click to sign in instantly:</p>
+        <div className="flex gap-2 flex-wrap">
+          <button
+            onClick={() => loginAs("customer")}
+            className="px-3 py-1.5 rounded-lg bg-background border hover:border-primary hover:text-primary transition-all text-xs font-medium"
+          >
+            Customer account
+          </button>
+          <button
+            onClick={() => loginAs("vendor")}
+            className="px-3 py-1.5 rounded-lg bg-background border hover:border-primary hover:text-primary transition-all text-xs font-medium"
+          >
+            Vendor account
+          </button>
+        </div>
+      </div>
 
       <Button variant="outline" className="w-full h-12 rounded-full mb-6 relative hover:bg-muted/50">
         <Chrome className="w-5 h-5 absolute left-4" />
@@ -42,7 +73,7 @@ export default function Login() {
           <span className="w-full border-t" />
         </div>
         <div className="relative flex justify-center text-xs uppercase">
-          <span className="bg-card px-2 text-muted-foreground">Or continue with</span>
+          <span className="bg-card px-2 text-muted-foreground">Or continue with email</span>
         </div>
       </div>
 
@@ -61,7 +92,7 @@ export default function Login() {
               </FormItem>
             )}
           />
-          
+
           <FormField
             control={form.control}
             name="password"
@@ -80,9 +111,9 @@ export default function Login() {
               </FormItem>
             )}
           />
-          
-          <Button type="submit" className="w-full rounded-full h-12 text-base mt-2">
-            Sign In
+
+          <Button type="submit" className="w-full rounded-full h-12 text-base mt-2" disabled={loading}>
+            {loading ? "Signing in..." : "Sign In"}
           </Button>
         </form>
       </Form>

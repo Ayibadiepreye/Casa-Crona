@@ -1,0 +1,143 @@
+import { Link, useLocation } from "wouter";
+import { useAuth } from "@/context/AuthContext";
+import { ThemeToggle } from "./ThemeToggle";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import {
+  LayoutDashboard, UserCircle, Scissors, Package, Image, Star,
+  MessageSquare, BarChart3, CreditCard, Receipt, Settings, LogOut, Menu, X, ChevronRight, Zap
+} from "lucide-react";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+
+const navItems = [
+  { href: "/vendor/dashboard", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/vendor/profile", label: "Profile", icon: UserCircle },
+  { href: "/vendor/services", label: "Services", icon: Scissors },
+  { href: "/vendor/products", label: "Products", icon: Package },
+  { href: "/vendor/portfolio", label: "Portfolio", icon: Image },
+  { href: "/vendor/reviews", label: "Reviews", icon: Star },
+  { href: "/vendor/messages", label: "Messages", icon: MessageSquare },
+  { href: "/vendor/analytics", label: "Analytics", icon: BarChart3 },
+  { href: "/vendor/subscription", label: "Subscription", icon: Zap },
+  { href: "/vendor/payments", label: "Payments", icon: Receipt },
+  { href: "/vendor/settings", label: "Settings", icon: Settings },
+];
+
+function initials(name: string) {
+  return name.split(" ").map(p => p[0]).join("").slice(0, 2).toUpperCase();
+}
+
+export function VendorLayout({ children }: { children: React.ReactNode }) {
+  const { user, signOut } = useAuth();
+  const [location, setLocation] = useLocation();
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const handleSignOut = () => {
+    signOut();
+    setLocation("/");
+  };
+
+  const Sidebar = () => (
+    <aside className="flex flex-col h-full bg-card border-r w-64 shrink-0">
+      <div className="p-6 border-b">
+        <Link href="/" className="flex items-center gap-2 mb-6">
+          <div className="w-7 h-7 bg-primary rounded-sm flex items-center justify-center">
+            <span className="text-primary-foreground font-serif font-bold text-lg leading-none">C</span>
+          </div>
+          <span className="font-serif font-bold text-lg tracking-tight">Casa Corona</span>
+        </Link>
+        <div className="flex items-center gap-3">
+          <Avatar className="h-10 w-10">
+            <AvatarFallback className="bg-primary/10 text-primary font-semibold text-sm">
+              {initials(user?.name ?? "V")}
+            </AvatarFallback>
+          </Avatar>
+          <div className="min-w-0">
+            <p className="font-semibold text-sm truncate">{user?.name}</p>
+            <span className="inline-flex items-center gap-1 text-xs bg-primary/10 text-primary rounded-full px-2 py-0.5 font-medium">
+              Vendor
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <nav className="flex-1 p-4 space-y-0.5 overflow-y-auto">
+        {navItems.map(({ href, label, icon: Icon }) => {
+          const active = location === href;
+          return (
+            <Link
+              key={href}
+              href={href}
+              className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${
+                active
+                  ? "bg-primary text-primary-foreground shadow-sm"
+                  : "text-foreground/70 hover:bg-muted hover:text-foreground"
+              }`}
+            >
+              <Icon size={17} />
+              {label}
+              {active && <ChevronRight size={14} className="ml-auto opacity-60" />}
+            </Link>
+          );
+        })}
+      </nav>
+
+      <div className="p-4 border-t space-y-1">
+        <div className="flex items-center justify-between px-3 py-2">
+          <span className="text-sm text-muted-foreground">Theme</span>
+          <ThemeToggle />
+        </div>
+        <button
+          onClick={handleSignOut}
+          className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-foreground/70 hover:bg-destructive/10 hover:text-destructive transition-all w-full"
+        >
+          <LogOut size={17} />
+          Sign Out
+        </button>
+      </div>
+    </aside>
+  );
+
+  return (
+    <div className="flex h-screen bg-background overflow-hidden">
+      <div className="hidden md:flex">
+        <Sidebar />
+      </div>
+
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ x: -280 }}
+            animate={{ x: 0 }}
+            exit={{ x: -280 }}
+            transition={{ type: "spring", stiffness: 300, damping: 30 }}
+            className="fixed inset-y-0 left-0 z-50 md:hidden"
+          >
+            <Sidebar />
+          </motion.div>
+        )}
+      </AnimatePresence>
+      {mobileOpen && (
+        <div className="fixed inset-0 z-40 bg-black/40 md:hidden" onClick={() => setMobileOpen(false)} />
+      )}
+
+      <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
+        <header className="md:hidden flex items-center justify-between px-4 h-16 border-b bg-background/90 backdrop-blur shrink-0">
+          <button onClick={() => setMobileOpen(!mobileOpen)} className="p-2 rounded-lg hover:bg-muted">
+            {mobileOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
+          <span className="font-serif font-bold text-lg">Vendor Panel</span>
+          <Avatar className="h-8 w-8">
+            <AvatarFallback className="bg-primary/10 text-primary font-semibold text-xs">
+              {initials(user?.name ?? "V")}
+            </AvatarFallback>
+          </Avatar>
+        </header>
+
+        <main className="flex-1 overflow-y-auto p-6 lg:p-8">
+          {children}
+        </main>
+      </div>
+    </div>
+  );
+}
