@@ -37,7 +37,9 @@ export default function Signup() {
   };
 
   return (
-    <div className="bg-card border rounded-2xl p-6 sm:p-10 shadow-sm w-full max-w-lg mx-auto">
+    <div className="relative bg-card border rounded-2xl p-6 sm:p-10 shadow-sm w-full max-w-lg mx-auto overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-brand-soft opacity-60 pointer-events-none" />
+      <div className="relative">
       <h1 className="text-2xl font-serif font-bold mb-2 text-center">Create an Account</h1>
       <p className="text-muted-foreground text-center mb-8">Join Nigeria's premium self-care network.</p>
 
@@ -158,6 +160,7 @@ export default function Signup() {
         <Link href="/login" className="text-primary font-medium hover:underline">
           Log in
         </Link>
+      </div>
       </div>
     </div>
   );

@@ -57,7 +57,7 @@ export default function Vendor() {
                     {vendor.categoryName}
                   </Badge>
                   {vendor.featured && (
-                    <Badge className="bg-yellow-500/10 text-yellow-700 dark:text-yellow-500 border-yellow-500/20 hover:bg-yellow-500/20">
+                    <Badge className="pill-gold border-yellow-500/20 hover:bg-yellow-500/20">
                       <Award className="w-3 h-3 mr-1" /> Featured
                     </Badge>
                   )}
@@ -65,13 +65,13 @@ export default function Vendor() {
                 
                 <h1 className="text-3xl md:text-4xl font-serif font-bold text-foreground flex items-center gap-2 mb-2">
                   {vendor.name}
-                  {vendor.verified && <CheckCircle className="w-6 h-6 text-green-500" />}
+                  {vendor.verified && <CheckCircle className="w-6 h-6 text-emerald-500 dark:text-emerald-400" />}
                 </h1>
                 
                 <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
                   <span className="flex items-center"><MapPin className="w-4 h-4 mr-1" />{vendor.city}, {vendor.state}</span>
                   <div className="flex items-center">
-                    <Star className="w-4 h-4 mr-1 fill-yellow-500 text-yellow-500" />
+                    <Star className="w-4 h-4 mr-1 fill-amber-500 text-amber-500" />
                     <span className="font-semibold text-foreground mr-1">{vendor.rating}</span>
                     <span>({vendor.reviewCount} reviews)</span>
                   </div>
@@ -189,7 +189,7 @@ export default function Vendor() {
                     <div className="text-5xl font-serif font-bold text-foreground mb-2">{vendor.rating}</div>
                     <div className="flex gap-1 mb-2">
                       {[1, 2, 3, 4, 5].map((s) => (
-                        <Star key={s} className={`w-5 h-5 ${s <= Math.floor(vendor.rating) ? 'fill-yellow-500 text-yellow-500' : 'text-muted'}`} />
+                        <Star key={s} className={`w-5 h-5 ${s <= Math.floor(vendor.rating) ? 'fill-amber-500 text-amber-500' : 'text-muted'}`} />
                       ))}
                     </div>
                     <div className="text-sm text-muted-foreground">Based on {vendor.reviewCount} reviews</div>
@@ -199,7 +199,7 @@ export default function Vendor() {
                       <div key={rating} className="flex items-center gap-3 text-sm">
                         <div className="flex items-center gap-1 w-12 text-muted-foreground">{rating} <Star className="w-3 h-3" /></div>
                         <div className="h-2 flex-1 bg-muted rounded-full overflow-hidden">
-                          <div className="h-full bg-yellow-500 rounded-full" style={{ width: rating === 5 ? '80%' : rating === 4 ? '15%' : '5%' }} />
+                          <div className="h-full bg-amber-500 rounded-full" style={{ width: rating === 5 ? '80%' : rating === 4 ? '15%' : '5%' }} />
                         </div>
                       </div>
                     ))}
@@ -221,7 +221,7 @@ export default function Vendor() {
                         </div>
                         <div className="flex gap-0.5">
                           {[1, 2, 3, 4, 5].map((s) => (
-                            <Star key={s} className="w-3.5 h-3.5 fill-yellow-500 text-yellow-500" />
+                            <Star key={s} className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
                           ))}
                         </div>
                       </div>
@@ -234,8 +234,16 @@ export default function Vendor() {
               </TabsContent>
               
               <TabsContent value="location" className="m-0 focus-visible:outline-none">
-                <div className="bg-muted rounded-2xl h-80 flex items-center justify-center border border-dashed mb-6 relative overflow-hidden">
-                  <div className="absolute inset-0 opacity-20 bg-[url('https://maps.googleapis.com/maps/api/staticmap?center=Lagos,Nigeria&zoom=12&size=800x400&sensor=false')] bg-cover bg-center" />
+                <div className="bg-muted rounded-2xl h-80 flex items-center justify-center border mb-6 relative overflow-hidden">
+                  <div className="absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_30%_40%,rgba(154,44,18,0.4),transparent_50%),radial-gradient(circle_at_70%_60%,rgba(40,54,30,0.4),transparent_55%)]" />
+                  <svg className="absolute inset-0 w-full h-full opacity-20" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="currentColor" strokeWidth="0.5" />
+                      </pattern>
+                    </defs>
+                    <rect width="100%" height="100%" fill="url(#grid)" />
+                  </svg>
                   <div className="bg-background/90 backdrop-blur p-4 rounded-xl shadow-lg flex items-center gap-3 z-10 border">
                     <MapPin className="text-primary w-6 h-6" />
                     <div>

@@ -42,7 +42,10 @@ export default function Login() {
   };
 
   return (
-    <div className="bg-card border rounded-2xl p-6 sm:p-10 shadow-sm">
+    <div className="relative bg-card border rounded-2xl p-6 sm:p-10 shadow-sm overflow-hidden">
+      {/* Subtle brand wash on the card */}
+      <div className="absolute inset-0 bg-gradient-brand-soft opacity-60 pointer-events-none" />
+      <div className="relative">
       <h1 className="text-2xl font-serif font-bold mb-2 text-center">Welcome Back</h1>
       <p className="text-muted-foreground text-center mb-6">Sign in to your Casa Corona account.</p>
 
@@ -130,6 +133,7 @@ export default function Login() {
         <Link href="/signup" className="text-primary font-medium hover:underline">
           Sign up
         </Link>
+      </div>
       </div>
     </div>
   );

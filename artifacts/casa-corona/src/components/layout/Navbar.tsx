@@ -50,9 +50,15 @@ export function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
           <div className="flex items-center gap-8">
-            <Link href="/" className="flex items-center gap-2.5">
-              <img src="/logo.png" alt="Casa Corona" className="h-11 w-11 object-contain" />
-              <span className="font-serif font-bold text-xl tracking-tight text-foreground">Casa Corona</span>
+            <Link href="/" className="flex items-center gap-3">
+              <img
+                src="/logo.png"
+                alt="Casa Corona"
+                className="h-14 w-14 md:h-16 md:w-16 object-contain drop-shadow-sm"
+              />
+              <span className="font-serif font-bold text-xl md:text-2xl tracking-tight text-foreground">
+                Casa <span className="bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">Corona</span>
+              </span>
             </Link>
 
             <div className="hidden md:flex items-center gap-6">

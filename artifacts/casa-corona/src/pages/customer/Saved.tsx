@@ -35,7 +35,7 @@ export default function Saved() {
                   <img src={b.image} alt={b.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
                   {b.featured && (
-                    <span className="absolute top-3 left-3 text-[10px] font-bold bg-amber-500 text-white px-2 py-0.5 rounded-full">Featured</span>
+                    <span className="absolute top-3 left-3 text-[10px] font-bold pill-gold px-2 py-0.5 rounded-full">Featured</span>
                   )}
                 </div>
                 <div className="p-4">

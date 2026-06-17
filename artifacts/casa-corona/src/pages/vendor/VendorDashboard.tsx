@@ -108,7 +108,7 @@ export default function VendorDashboard() {
               <span className="font-medium text-amber-500">Active</span>
             </div>
           </div>
-          <Button asChild className="w-full rounded-full bg-amber-500 hover:bg-amber-600 text-white">
+          <Button variant="gold" asChild className="w-full rounded-full">
             <Link href="/vendor/subscription">Renew Subscription</Link>
           </Button>
         </div>

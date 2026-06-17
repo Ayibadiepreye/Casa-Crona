@@ -4,9 +4,14 @@ import { Button } from "@/components/ui/button";
 export default function About() {
   return (
     <div className="bg-background min-h-screen">
-      <div className="bg-primary text-primary-foreground py-24 md:py-32">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <h1 className="text-5xl md:text-7xl font-serif font-bold mb-6">Elevating African Self-Care.</h1>
+      <div className="relative overflow-hidden py-24 md:py-32">
+        {/* Brand gradient hero */}
+        <div className="absolute inset-0 bg-gradient-brand z-0" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(200,169,81,0.18),transparent_55%),radial-gradient(circle_at_bottom_left,rgba(255,255,255,0.05),transparent_60%)] pointer-events-none z-0" />
+        <div className="max-w-4xl mx-auto px-4 text-center relative z-10 text-primary-foreground">
+          <h1 className="text-5xl md:text-7xl font-serif font-bold mb-6">
+            Elevating African <span className="bg-gradient-to-r from-amber-200 to-amber-400 bg-clip-text text-transparent">Self-Care</span>.
+          </h1>
           <p className="text-xl md:text-2xl opacity-90 font-light max-w-2xl mx-auto">
             We built Casa Corona to give Nigeria's finest beauty and wellness professionals the digital stage they deserve.
           </p>

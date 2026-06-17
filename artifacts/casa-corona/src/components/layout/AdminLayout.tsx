@@ -38,8 +38,10 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
       <div className={`p-4 border-b flex items-center ${collapsed && !mobile ? "justify-center" : "justify-between"}`}>
         {(!collapsed || mobile) && (
           <Link href="/" className="flex items-center gap-2.5">
-            <img src="/logo.png" alt="Casa Corona" className="h-10 w-10 object-contain" />
-            <span className="font-serif font-bold text-lg tracking-tight">Casa Corona</span>
+            <img src="/logo.png" alt="Casa Corona" className="h-12 w-12 object-contain drop-shadow-sm" />
+            <span className="font-serif font-bold text-xl tracking-tight">
+              Casa <span className="bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">Corona</span>
+            </span>
           </Link>
         )}
         {collapsed && !mobile && (
@@ -99,7 +101,7 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
                 collapsed && !mobile ? "justify-center px-2" : ""
               } ${
                 active
-                  ? "bg-primary text-primary-foreground shadow-sm"
+                  ? "btn-brand-gradient text-primary-foreground shadow-sm"
                   : "text-foreground/70 hover:bg-muted hover:text-foreground"
               }`}
             >
@@ -107,7 +109,7 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
               {(!collapsed || mobile) && (
                 <>
                   {label}
-                  {active && <ChevronRight size={14} className="ml-auto opacity-60" />}
+                  {active && <ChevronRight size={14} className="ml-auto opacity-70" />}
                 </>
               )}
             </Link>
@@ -163,7 +165,12 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
           <button onClick={() => setMobileOpen(!mobileOpen)} className="p-2 rounded-lg hover:bg-muted">
             {mobileOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
-          <span className="font-serif font-bold text-lg">Admin Panel</span>
+          <Link href="/" className="flex items-center gap-2">
+            <img src="/logo.png" alt="Casa Corona" className="h-8 w-8 object-contain" />
+            <span className="font-serif font-bold text-lg">
+              Casa <span className="bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">Corona</span>
+            </span>
+          </Link>
           <Avatar className="h-8 w-8">
             <AvatarFallback className="bg-primary/10 text-primary font-semibold text-xs">
               {initials(user?.name ?? "A")}

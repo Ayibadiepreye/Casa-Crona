@@ -54,7 +54,7 @@ export default function VendorMessages() {
               onClick={() => setActive(c.id)}
               className={cn(
                 "w-full text-left p-4 border-b hover:bg-muted/50 transition-colors",
-                active === c.id && "bg-primary/5 border-l-2 border-l-primary"
+                active === c.id && "bg-gradient-brand-soft border-l-2 border-l-primary"
               )}
             >
               <div className="flex items-start justify-between gap-2">
@@ -96,9 +96,9 @@ export default function VendorMessages() {
           {messages.map((m, i) => (
             <div key={i} className={cn("flex", m.from === "me" ? "justify-end" : "justify-start")}>
               <div className={cn(
-                "max-w-xs lg:max-w-sm px-4 py-2.5 rounded-2xl text-sm",
+                "max-w-xs lg:max-w-sm px-4 py-2.5 rounded-2xl text-sm shadow-sm",
                 m.from === "me"
-                  ? "bg-primary text-primary-foreground rounded-br-sm"
+                  ? "btn-brand-gradient text-primary-foreground rounded-br-sm"
                   : "bg-card border rounded-bl-sm"
               )}>
                 <p>{m.text}</p>

@@ -1,8 +1,26 @@
 import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Search, Users } from "lucide-react";
+import { Search, Users, MoreHorizontal, Mail, Ban, CheckCircle } from "lucide-react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { useToast } from "@/hooks/use-toast";
 
 const mockCustomers = [
   { id: 1, name: "Amara Okafor", email: "amara@example.com", city: "Lagos", bookings: 12, spent: 285000, joined: "Jan 2024", status: "active" },
@@ -16,13 +34,40 @@ const mockCustomers = [
 const formatNaira = (n: number) => new Intl.NumberFormat("en-NG", { style: "currency", currency: "NGN", minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(n);
 
 export default function AdminCustomers() {
+  const [customers, setCustomers] = useState(mockCustomers);
   const [search, setSearch] = useState("");
+  const [filter, setFilter] = useState<"all" | "active" | "inactive">("all");
+  const [confirm, setConfirm] = useState<{ action: "suspend" | "activate"; name: string; id: number } | null>(null);
+  const { toast } = useToast();
 
-  const filtered = mockCustomers.filter(c =>
-    c.name.toLowerCase().includes(search.toLowerCase()) ||
-    c.email.toLowerCase().includes(search.toLowerCase()) ||
-    c.city.toLowerCase().includes(search.toLowerCase())
+  const updateStatus = (id: number, status: "active" | "inactive") => {
+    setCustomers((prev) => prev.map((c) => (c.id === id ? { ...c, status } : c)));
+  };
+
+  const filtered = customers.filter(c =>
+    (c.name.toLowerCase().includes(search.toLowerCase()) ||
+     c.email.toLowerCase().includes(search.toLowerCase()) ||
+     c.city.toLowerCase().includes(search.toLowerCase())) &&
+    (filter === "all" || c.status === filter)
   );
+
+  const counts = {
+    all: customers.length,
+    active: customers.filter(c => c.status === "active").length,
+    inactive: customers.filter(c => c.status === "inactive").length,
+  };
+
+  const performAction = () => {
+    if (!confirm) return;
+    if (confirm.action === "suspend") {
+      updateStatus(confirm.id, "inactive");
+      toast({ title: "Customer suspended", description: `${confirm.name} has been suspended.` });
+    } else {
+      updateStatus(confirm.id, "active");
+      toast({ title: "Customer activated", description: `${confirm.name} can now use the platform.` });
+    }
+    setConfirm(null);
+  };
 
   return (
     <div>
@@ -48,14 +93,42 @@ export default function AdminCustomers() {
         ))}
       </div>
 
-      <div className="relative max-w-sm mb-4">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-        <Input
-          placeholder="Search customers..."
-          className="pl-9 rounded-full"
-          value={search}
-          onChange={e => setSearch(e.target.value)}
-        />
+      <div className="flex items-center gap-3 mb-4 flex-wrap">
+        <div className="relative max-w-sm flex-1">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+          <Input
+            placeholder="Search customers..."
+            className="pl-9 rounded-full"
+            value={search}
+            onChange={e => setSearch(e.target.value)}
+          />
+        </div>
+        <div className="flex gap-2 ml-auto">
+          <Button
+            variant={filter === "all" ? "default" : "outline"}
+            size="sm"
+            className="rounded-full"
+            onClick={() => setFilter("all")}
+          >
+            All ({counts.all})
+          </Button>
+          <Button
+            variant={filter === "active" ? "default" : "outline"}
+            size="sm"
+            className="rounded-full"
+            onClick={() => setFilter("active")}
+          >
+            Active ({counts.active})
+          </Button>
+          <Button
+            variant={filter === "inactive" ? "default" : "outline"}
+            size="sm"
+            className="rounded-full"
+            onClick={() => setFilter("inactive")}
+          >
+            Inactive ({counts.inactive})
+          </Button>
+        </div>
       </div>
 
       <div className="border rounded-xl overflow-hidden">
@@ -68,12 +141,13 @@ export default function AdminCustomers() {
               <th className="text-left px-4 py-3.5 font-medium text-muted-foreground">Total Spent</th>
               <th className="text-left px-4 py-3.5 font-medium text-muted-foreground">Joined</th>
               <th className="text-left px-4 py-3.5 font-medium text-muted-foreground">Status</th>
+              <th className="text-left px-4 py-3.5 font-medium text-muted-foreground">Actions</th>
             </tr>
           </thead>
           <tbody>
             {filtered.length === 0 ? (
               <tr>
-                <td colSpan={6} className="px-6 py-12 text-center text-muted-foreground">
+                <td colSpan={7} className="px-6 py-12 text-center text-muted-foreground">
                   <Users size={32} className="mx-auto mb-2 opacity-30" />
                   No customers found
                 </td>
@@ -96,11 +170,75 @@ export default function AdminCustomers() {
                     : <Badge variant="secondary" className="text-xs">Inactive</Badge>
                   }
                 </td>
+                <td className="px-4 py-3.5">
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button variant="ghost" size="sm" className="h-7 w-7 p-0 rounded-full" aria-label="Open actions menu">
+                        <MoreHorizontal size={14} />
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end">
+                      <DropdownMenuLabel>Manage customer</DropdownMenuLabel>
+                      <DropdownMenuSeparator />
+                      <DropdownMenuItem
+                        onSelect={() => {
+                          window.location.href = `mailto:${c.email}`;
+                        }}
+                      >
+                        <Mail className="w-3.5 h-3.5 mr-2" /> Email customer
+                      </DropdownMenuItem>
+                      {c.status === "active" ? (
+                        <DropdownMenuItem
+                          onSelect={() => setConfirm({ action: "suspend", name: c.name, id: c.id })}
+                          className="text-destructive focus:text-destructive"
+                        >
+                          <Ban className="w-3.5 h-3.5 mr-2" /> Suspend account
+                        </DropdownMenuItem>
+                      ) : (
+                        <DropdownMenuItem
+                          onSelect={() => setConfirm({ action: "activate", name: c.name, id: c.id })}
+                        >
+                          <CheckCircle className="w-3.5 h-3.5 mr-2" /> Activate account
+                        </DropdownMenuItem>
+                      )}
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                </td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
+
+      <Dialog open={!!confirm} onOpenChange={(o) => !o && setConfirm(null)}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>
+              {confirm?.action === "suspend" ? "Suspend customer" : "Activate customer"}
+            </DialogTitle>
+            <DialogDescription>
+              {confirm?.action === "suspend"
+                ? `Suspend ${confirm.name}? They won't be able to book or message vendors until reactivated.`
+                : `Reactivate ${confirm?.name ?? ""}? They'll regain full access to the platform.`}
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setConfirm(null)}>
+              Cancel
+            </Button>
+            <Button
+              onClick={performAction}
+              className={
+                confirm?.action === "suspend"
+                  ? "bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                  : "btn-brand-gradient border-0 text-primary-foreground"
+              }
+            >
+              {confirm?.action === "suspend" ? "Suspend" : "Activate"}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

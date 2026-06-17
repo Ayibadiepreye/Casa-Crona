@@ -11,7 +11,8 @@ export default function Home() {
     <div className="flex flex-col">
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-background pt-16 pb-24 md:pt-24 md:pb-32">
-        <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_top_right,rgba(154,44,18,0.05),transparent_50%)] dark:bg-[radial-gradient(circle_at_top_right,rgba(154,44,48,0.1),transparent_50%)]" />
+        <div className="absolute inset-0 z-0 bg-gradient-brand-soft" />
+        <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_top_right,rgba(154,44,18,0.08),transparent_55%),radial-gradient(circle_at_bottom_left,rgba(40,54,30,0.10),transparent_60%)] dark:bg-[radial-gradient(circle_at_top_right,rgba(154,44,48,0.18),transparent_55%),radial-gradient(circle_at_bottom_left,rgba(40,54,30,0.22),transparent_60%)]" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -23,7 +24,7 @@ export default function Home() {
             </Badge>
             <h1 className="text-5xl md:text-7xl font-serif font-bold text-foreground tracking-tight mb-6 max-w-4xl mx-auto">
               Find Exceptional <br className="hidden md:block" />
-              <span className="text-primary italic">Beauty & Wellness</span> Near You
+              <span className="bg-gradient-to-r from-primary via-primary to-amber-600 bg-clip-text text-transparent italic">Beauty & Wellness</span> Near You
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto">
               Discover and book top-rated salons, spas, barbers, and aesthetic clinics across Lagos, Abuja, and Port Harcourt.
@@ -87,7 +88,7 @@ export default function Home() {
                     
                     <div className="absolute top-4 left-4 flex flex-col gap-2">
                       {vendor.featured && (
-                        <Badge className="bg-yellow-500/90 hover:bg-yellow-500 text-yellow-950 border-none font-semibold shadow-sm backdrop-blur-sm">
+                        <Badge className="pill-gold border-none font-semibold shadow-sm backdrop-blur-sm">
                           <Award className="w-3 h-3 mr-1" />
                           Featured
                         </Badge>
@@ -186,14 +187,15 @@ export default function Home() {
 
       {/* CTA */}
       <section className="py-24 relative overflow-hidden">
-        <div className="absolute inset-0 bg-primary z-0" />
+        <div className="absolute inset-0 bg-gradient-brand z-0" />
         <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&q=80&w=2000')] opacity-10 mix-blend-overlay object-cover z-0" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(200,169,81,0.18),transparent_55%)] pointer-events-none z-0" />
         <div className="max-w-4xl mx-auto px-4 relative z-10 text-center text-primary-foreground">
           <h2 className="text-4xl md:text-5xl font-serif font-bold mb-6">Elevate Your Business</h2>
           <p className="text-xl opacity-90 mb-10 max-w-2xl mx-auto">
             Join Nigeria's most exclusive network of self-care professionals. Reach high-intent clients and grow your brand.
           </p>
-          <Button size="lg" variant="secondary" className="rounded-full px-8 text-base h-14 bg-background text-foreground hover:bg-background/90" asChild>
+          <Button size="lg" variant="gold" className="rounded-full px-8 text-base h-14 hover-lift" asChild>
             <Link href="/signup">Apply to List Your Business</Link>
           </Button>
         </div>

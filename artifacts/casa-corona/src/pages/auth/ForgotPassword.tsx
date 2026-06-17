@@ -28,7 +28,9 @@ export default function ForgotPassword() {
   };
 
   return (
-    <div className="bg-card border rounded-2xl p-6 sm:p-10 shadow-sm">
+    <div className="relative bg-card border rounded-2xl p-6 sm:p-10 shadow-sm overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-brand-soft opacity-60 pointer-events-none" />
+      <div className="relative">
       <div className="w-16 h-16 bg-primary/10 text-primary rounded-full flex items-center justify-center mx-auto mb-6">
         <KeyRound className="w-8 h-8" />
       </div>
@@ -62,6 +64,7 @@ export default function ForgotPassword() {
         <Link href="/login" className="text-muted-foreground hover:text-foreground font-medium hover:underline">
           Back to login
         </Link>
+      </div>
       </div>
     </div>
   );
